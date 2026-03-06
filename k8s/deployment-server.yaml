@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quake-server
+  namespace: quake
+  labels:
+    app.kubernetes.io/name: quake-server
+    app.kubernetes.io/component: game-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: quake-server
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: quake-server
+        app.kubernetes.io/component: game-server
+    spec:
+      containers:
+      - name: mvdsv
+        image: ghcr.io/bohunn/quake-server:latest
+        ports:
+        - containerPort: 27500
+          protocol: UDP
+          name: quakeworld
+        resources:
+          requests:
+            cpu: 50m
+            memory: 32Mi
+          limits:
+            cpu: 200m
+            memory: 128Mi
+        volumeMounts:
+        - name: server-config
+          mountPath: /data/ktx/server.cfg
+          subPath: server.cfg
+          readOnly: true
+        - name: server-config
+          mountPath: /data/ktx/ktx.cfg
+          subPath: ktx.cfg
+          readOnly: true
+        livenessProbe:
+          exec:
+            command:
+            - /bin/sh
+            - -c
+            - "pgrep mvdsv"
+          initialDelaySeconds: 5
+          periodSeconds: 30
+      volumes:
+      - name: server-config
+        configMap:
+          name: quake-server-config

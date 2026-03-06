@@ -1,0 +1,10 @@
+*.pak
+download/files/*.zip
+download/files/*.tar.gz
+*.o
+*.so
+.idea/
+.DS_Store
+Thumbs.db
+docs/tasks/
+docs/architecture/

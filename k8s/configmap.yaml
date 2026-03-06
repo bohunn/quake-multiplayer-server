@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: quake-server-config
+  namespace: quake
+  labels:
+    app.kubernetes.io/name: quake-server
+    app.kubernetes.io/component: game-server
+data:
+  ktx.cfg: |
+    set k_mode 3
+    set k_matchless 1
+  server.cfg: |
+    hostname "Quake Deathmatch Server"
+    maxclients 20
+    maxspectators 4
+    fraglimit 50
+    timelimit 15
+    deathmatch 1
+    teamplay 0
+    map e1m1
+    sv_maxrate 25000
+    sv_minping 0
+    rcon_password "CHANGE_ME"
+    exec ktx.cfg
