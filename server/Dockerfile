@@ -1,4 +1,5 @@
 FROM debian:bookworm-slim AS build
+LABEL org.opencontainers.image.source=https://github.com/bohunn/quake-multiplayer-server
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \

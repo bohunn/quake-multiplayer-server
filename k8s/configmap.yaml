@@ -10,6 +10,8 @@ data:
   ktx.cfg: |
     set k_mode 3
     set k_matchless 1
+    set k_allowvote 1
+    set k_vote_need_percent 51
   server.cfg: |
     hostname "Quake Deathmatch Server"
     maxclients 20

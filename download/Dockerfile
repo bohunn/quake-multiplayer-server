@@ -1,12 +1,20 @@
 FROM nginx:1.27-alpine
+LABEL org.opencontainers.image.source=https://github.com/bohunn/quake-multiplayer-server
 
 RUN rm -rf /usr/share/nginx/html/*
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY index.html /usr/share/nginx/html/index.html
 
-RUN mkdir -p /usr/share/nginx/html/files
-COPY files/ /usr/share/nginx/html/files/
+# ezQuake clients
+ARG EZQUAKE_VERSION=3.6.9
+RUN mkdir -p /usr/share/nginx/html/files && \
+    wget -q -O /usr/share/nginx/html/files/ezquake-windows.zip \
+        "https://github.com/QW-Group/ezquake-source/releases/download/${EZQUAKE_VERSION}/ezQuake-windows-x64.zip" && \
+    wget -q -O /usr/share/nginx/html/files/ezquake-linux.zip \
+        "https://github.com/QW-Group/ezquake-source/releases/download/${EZQUAKE_VERSION}/ezQuake-linux-x86_64.zip" && \
+    wget -q -O /usr/share/nginx/html/files/ezquake-macos.zip \
+        "https://github.com/QW-Group/ezquake-source/releases/download/${EZQUAKE_VERSION}/ezQuake-macOS-universal.zip"
 
 # Shareware pak0.pak (maps + base models)
 RUN apk add --no-cache p7zip && \
