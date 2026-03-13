@@ -139,6 +139,25 @@
             <h2>Available Maps</h2>
             <p>e1m1, e1m2, e1m3, e1m4, e1m5, e1m6, e1m7, e1m8</p>
         </div>
+
+        <div class="section">
+            <h2>Find Server Address</h2>
+            <p>Get the game server IP with:</p>
+            <ol class="steps">
+                <li><code>kubectl get svc quake-server -n quake -o jsonpath='{.status.loadBalancer.ingress[0].ip}'</code></li>
+                <li>Or on OpenShift: <code>oc get svc quake-server -n quake</code> and check the EXTERNAL-IP column</li>
+            </ol>
+        </div>
+
+        <div class="section">
+            <h2>Alternative Download (VPN/Proxy Workaround)</h2>
+            <p>If direct downloads are blocked, you can copy files from the download pod using <code>oc rsync</code>:</p>
+            <ol class="steps">
+                <li>Find the pod name: <code>oc get pods -n quake -l app.kubernetes.io/name=quake-download -o name</code></li>
+                <li>Copy all files to your local machine:
+                    <br><code>oc rsync -n quake $(oc get pods -n quake -l app.kubernetes.io/name=quake-download -o name):/usr/share/nginx/html/files/ ./quake-files/</code></li>
+            </ol>
+        </div>
     </div>
 </body>
 </html>

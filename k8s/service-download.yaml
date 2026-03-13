@@ -7,7 +7,7 @@ metadata:
     app.kubernetes.io/name: quake-download
     app.kubernetes.io/component: download-site
 spec:
-  type: NodePort
+  type: ClusterIP
   selector:
     app.kubernetes.io/name: quake-download
   ports:
@@ -15,4 +15,3 @@ spec:
     targetPort: 8080
     protocol: TCP
     name: http
-    nodePort: 30080
